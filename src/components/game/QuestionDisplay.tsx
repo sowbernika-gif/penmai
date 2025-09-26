@@ -87,7 +87,7 @@ export default function QuestionDisplay({
               feedback.correct ? 'bg-success/20 border-success text-success-foreground' : 'bg-destructive/20'
             )}>
               <AlertTitle className="font-bold">
-                {feedback.correct ? 'ACCESS GRANTED! (+10 pts)' : 'DENIED. You have been compromised.'}
+                {feedback.correct ? 'ACCESS GRANTED! (+10 pts)' : 'wrong answer'}
               </AlertTitle>
               <AlertDescription>{feedback.explanation}</AlertDescription>
             </Alert>
