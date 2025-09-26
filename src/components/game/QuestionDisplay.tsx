@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -10,6 +10,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 type QuestionDisplayProps = {
   question: Question;
   onAnswer: (isCorrect: boolean) => void;
+  onNext: () => void;
   questionNumber: number;
   totalQuestions: number;
 };
@@ -17,11 +18,17 @@ type QuestionDisplayProps = {
 export default function QuestionDisplay({
   question,
   onAnswer,
+  onNext,
   questionNumber,
   totalQuestions,
 }: QuestionDisplayProps) {
   const [selectedOptionIndex, setSelectedOptionIndex] = useState<number | null>(null);
   const [feedback, setFeedback] = useState<{ correct: boolean; explanation: string } | null>(null);
+
+  useEffect(() => {
+    setSelectedOptionIndex(null);
+    setFeedback(null);
+  }, [question]);
 
   const handleOptionClick = (option: Option, index: number) => {
     if (selectedOptionIndex !== null) return;
@@ -91,6 +98,9 @@ export default function QuestionDisplay({
               </AlertTitle>
               <AlertDescription>{feedback.explanation}</AlertDescription>
             </Alert>
+             <div className="mt-4 text-center">
+              <Button onClick={onNext} className="mt-4">NEXT</Button>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

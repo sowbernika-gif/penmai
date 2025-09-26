@@ -32,15 +32,15 @@ export default function GameContainer() {
       ...prev,
       { topic: questions[currentQuestionIndex].topic, correct: isCorrect },
     ]);
-
-    setTimeout(() => {
-      if (currentQuestionIndex < questions.length - 1) {
-        setCurrentQuestionIndex((prev) => prev + 1);
-      } else {
-        setGameState('end');
-      }
-    }, 3000);
   };
+
+  const handleNextQuestion = () => {
+    if (currentQuestionIndex < questions.length - 1) {
+      setCurrentQuestionIndex((prev) => prev + 1);
+    } else {
+      setGameState('end');
+    }
+  }
 
   const renderGameState = () => {
     switch (gameState) {
@@ -51,6 +51,7 @@ export default function GameContainer() {
           <QuestionDisplay
             question={questions[currentQuestionIndex]}
             onAnswer={handleAnswer}
+            onNext={handleNextQuestion}
             questionNumber={currentQuestionIndex + 1}
             totalQuestions={questions.length}
           />
